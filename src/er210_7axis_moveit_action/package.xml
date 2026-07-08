@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>er210_7axis_moveit_action</name>
+  <version>0.1.0</version>
+  <description>MoveIt action server for ER210 7-axis arm</description>
+  <maintainer email="wangkuo@example.com">wangkuo</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>er210_7axis_kinematics_interfaces</exec_depend>
+  <exec_depend>pymoveit2</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf_transformations</exec_depend>
+  <exec_depend>moveit_ros_planning</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

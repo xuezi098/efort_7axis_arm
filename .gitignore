@@ -1,0 +1,20 @@
+# ROS2 build artifacts
+build/
+install/
+log/
+colcon.meta
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PDF files (generated)
+*.pdf
+*.gv

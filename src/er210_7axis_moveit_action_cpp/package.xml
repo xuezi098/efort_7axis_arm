@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>er210_7axis_moveit_action_cpp</name>
+  <version>0.1.0</version>
+  <description>MoveIt action server for ER210 7-axis arm (C++ implementation)</description>
+  <maintainer email="wangkuo@example.com">wangkuo</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>er210_7axis_kinematics_interfaces</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>geometry_msgs</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

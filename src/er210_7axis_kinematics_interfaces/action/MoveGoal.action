@@ -1,0 +1,14 @@
+# 设置机械臂需要经过的位置或者目标位置，列表中最后一个元素是目标位置，前面元素是需要经过的位置
+Position goal
+# ompl算法id
+string planner_id
+# 规划器id
+string pipeline_id
+---
+# 结果
+bool plan_success
+bool execute_success
+string message
+---
+# 反馈
+string status_str

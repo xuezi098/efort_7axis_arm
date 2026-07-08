@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="conveyor_with_robot">
+
+  <!-- ================= 固定基座（导轨） ================= -->
+  <link name="conveyor_base">
+    <inertial>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <mass value="10000.0"/>
+      <inertia ixx="1000.0" iyy="1000.0" izz="1000.0" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry>
+        <box size="10.0 1.0 0.2"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.4 0.4 0.4 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry>
+        <box size="10.0 1.0 0.2"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ================= 第七轴：移动滑台 ================= -->
+  <link name="slider">
+    <inertial>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <mass value="200.0"/>
+      <inertia ixx="5.0" iyy="5.0" izz="5.0" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.5 0.9 0.1"/>
+      </geometry>
+      <material name="dark_gray">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.5 0.9 0.1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="seventh_axis_joint" type="prismatic">
+    <parent link="conveyor_base"/>
+    <child link="slider"/>
+    <origin xyz="0 0 0.21" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-5.9" upper="5.9" effort="100.0" velocity="5.0"/>
+  </joint>
+
+  <!-- ================= 机械臂部分（固定于滑台） ================= -->
+  <!-- 机械臂底座 -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.015731 0.017539 0.18548" rpy="0 0 0"/>
+      <mass value="33.177"/>
+      <inertia ixx="0.99522" ixy="-0.016573" ixz="0.018236" iyy="1.0394" iyz="0.013617" izz="1.8185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/base_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/base_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="robot_base_joint" type="fixed">
+    <parent link="slider"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.11" rpy="0 0 0"/>
+  </joint>
+
+  <!-- 机械臂 link_1 -->
+  <link name="link_1">
+    <inertial>
+      <origin xyz="0.06425 -0.013661 -0.09463" rpy="0 0 0"/>
+      <mass value="78.976"/>
+      <inertia ixx="2.0166" ixy="0.39997" ixz="-0.41436" iyy="3.2161" iyz="0.065475" izz="2.9342"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_1.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_1.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_1" type="revolute">
+    <origin xyz="0 0 0.674" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="1000" velocity="1.74533"/>
+  </joint>
+
+  <!-- 机械臂 link_2 -->
+  <link name="link_2">
+    <inertial>
+      <origin xyz="0.46288 -0.023727 -0.17404" rpy="0 0 0"/>
+      <mass value="18.282"/>
+      <inertia ixx="0.28472" ixy="0.025138" ixz="0.17337" iyy="3.3885" iyz="-0.01134" izz="3.4726"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_2.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_2.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_2" type="revolute">
+    <origin xyz="0.305 0 0" rpy="1.5708 -1.5708 0"/>
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.3963" upper="1.0472" effort="1000" velocity="1.5708"/>
+  </joint>
+
+  <!-- 机械臂 link_3 -->
+  <link name="link_3">
+    <inertial>
+      <origin xyz="0.13445 -0.25582 0.0056402" rpy="0 0 0"/>
+      <mass value="54.977"/>
+      <inertia ixx="1.194" ixy="0.13743" ixz="-0.017183" iyy="0.50233" iyz="0.016456" izz="1.4133"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_3.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_3.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_3" type="revolute">
+    <origin xyz="1.11 0 0" rpy="0 0 0"/>
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.4486" upper="1.5708" effort="1000" velocity="1.45"/>
+  </joint>
+
+  <!-- 机械臂 link_4 -->
+  <link name="link_4">
+    <inertial>
+      <origin xyz="-0.00022042 0.04566 1.2105" rpy="0 0 0"/>
+      <mass value="5.831"/>
+      <inertia ixx="0.046465" ixy="-3.0286E-05" ixz="-0.00019719" iyy="0.050169" iyz="-0.0068072" izz="0.018329"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_4.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_4.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_4" type="revolute">
+    <origin xyz="0.2 0 0" rpy="1.5708 0 0"/>
+    <parent link="link_3"/>
+    <child link="link_4"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="1337" velocity="1.9024"/>
+  </joint>
+
+  <!-- 机械臂 link_5 -->
+  <link name="link_5">
+    <inertial>
+      <origin xyz="9.0153E-05 -0.092504 -0.00031742" rpy="0 0 0"/>
+      <mass value="6.4213"/>
+      <inertia ixx="0.042959" ixy="4.2211E-05" ixz="-1.4663E-05" iyy="0.03282" iyz="0.0090179" izz="0.038571"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_5.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_5.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_5" type="revolute">
+    <origin xyz="0 0 1.26" rpy="-1.5708 0 0"/>
+    <parent link="link_4"/>
+    <child link="link_5"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.0944" upper="2.0944" effort="1337" velocity="1.832597"/>
+  </joint>
+
+  <!-- 机械臂 link_6（末端） -->
+  <link name="link_6">
+    <inertial>
+      <origin xyz="-0.00015976 0.00017317 -0.014374" rpy="0 0 0"/>
+      <mass value="0.52112"/>
+      <inertia ixx="0.0011482" ixy="-3.3446E-06" ixz="5.7225E-07" iyy="0.0011481" iyz="-4.5044E-07" izz="0.0022348"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_6.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.69804 0.69804 0.69804 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://er210_7axis_decription/meshes/link_6.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="joint_6" type="revolute">
+    <origin xyz="0 -0.248 0" rpy="1.5708 0 0"/>
+    <parent link="link_5"/>
+    <child link="link_6"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-6.2832" upper="6.2832" effort="720" velocity="2.094396"/>
+  </joint>
+</robot>

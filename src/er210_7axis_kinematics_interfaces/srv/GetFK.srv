@@ -1,0 +1,7 @@
+# Forward Kinematics: joint positions → Cartesian pose
+float64[7] joint_positions   # [seventh_axis, joint_1..6]
+---
+float64[3] position          # [x, y, z] in conveyor_base frame
+float64[3] rpy               # [roll, pitch, yaw] in radians
+bool success
+string message

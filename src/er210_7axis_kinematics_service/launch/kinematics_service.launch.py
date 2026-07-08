@@ -1,0 +1,54 @@
+import os
+import re
+import xacro
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch_ros.actions import Node
+
+
+def remove_comments(text):
+    return re.sub(r"<!--(.*?)-->", "", text, flags=re.DOTALL)
+
+
+def replace_package_url(text):
+    def _replace(match):
+        pkg = match.group(1)
+        rest = match.group(2)
+        try:
+            return get_package_share_directory(pkg) + rest
+        except Exception:
+            return match.group(0)
+    return re.sub(r"package://(\w+)(/\S+)", _replace, text)
+
+
+def generate_launch_description():
+    pkg_share = get_package_share_directory("er210_7axis_gazebo")
+
+    # Process XACRO to get robot_description URDF
+    xacro_file = os.path.join(pkg_share, "xacro", "gazebo_robot.xacro")
+    doc = xacro.parse(open(xacro_file))
+    xacro.process_doc(doc)
+    robot_desc = replace_package_url(remove_comments(doc.toxml()))
+
+    # Robot State Publisher
+    robot_state_publisher = Node(
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        parameters=[
+            {"robot_description": robot_desc,
+             "use_sim_time": True,
+             "publish_frequency": 15.0},
+        ],
+        output="screen",
+    )
+
+    # Kinematics service server
+    kinematics_server = Node(
+        package="er210_7axis_kinematics_service",
+        executable="kinematics_server.py",
+        parameters=[{"robot_description": robot_desc}],
+        output="screen",
+    )
+
+    return LaunchDescription([robot_state_publisher, kinematics_server])

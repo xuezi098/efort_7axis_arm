@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>er210_7axis_gazebo</name>
+  <version>0.1.0</version>
+  <description>Gazebo simulation for the ER210 belt conveyor robot arm</description>
+
+  <maintainer email="wangkuo@example.com">wangkuo</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>er210_7axis_decription</exec_depend>
+  <exec_depend>gazebo_ros2_control</exec_depend>
+  <exec_depend>gazebo_ros_pkgs</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>ros2_controllers</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

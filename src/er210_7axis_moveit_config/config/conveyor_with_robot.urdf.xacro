@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="conveyor_with_robot">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import conveyor_with_robot urdf file -->
+    <xacro:include filename="$(find er210_7axis_decription)/urdf/er210_7axis_decription.urdf" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="conveyor_with_robot.ros2_control.xacro" />
+
+
+    <xacro:conveyor_with_robot_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+
+</robot>

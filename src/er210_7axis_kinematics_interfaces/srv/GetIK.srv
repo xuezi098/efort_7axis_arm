@@ -1,0 +1,8 @@
+# Inverse Kinematics: Cartesian pose → joint positions
+float64[3] position   # target position [x, y, z] in conveyor_base frame
+float64[3] rpy        # target orientation [roll, pitch, yaw] in radians
+float64[7] seed       # initial guess (all zeros for default)
+---
+float64[7] joint_positions  # IK solution [seventh_axis, joint_1..6]
+bool success
+string message

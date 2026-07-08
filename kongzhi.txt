@@ -1,0 +1,27 @@
+ros2 topic pub -1 /conveyor_with_robot_controller/joint_trajectory     trajectory_msgs/msg/JointTrajectory     "{joint_names: [seventh_axis_joint, joint_1, joint_2, joint_3, joint_4, joint_5, joint_6],
+      points: [{positions: [1.0, 1.0, -0.5, 0.8, 0.0, 0.0, 3.0],
+                time_from_start: {sec: 3, nanosec: 0}}]}"
+                
+                
+ros2 service call /kinematics_server/get_fk er210_7axis_kinematics_interfaces/srv/GetFK   "{joint_positions: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}"
+
+ros2 service call /kinematics_server/get_ik er210_7axis_kinematics_interfaces/srv/GetIK   "{position: [1.813, 0.0, 2.304], rpy: [0.0, -1.57, 3.14], seed: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}"
+
+ros2 service call /kinematics_server/get_current_position er210_7axis_kinematics_interfaces/srv/CurrentPosition
+
+# MoveIt action - 关节坐标目标 (7个关节: seventh_axis + joint_1~6)
+ros2 action send_goal /move_goal er210_7axis_kinematics_interfaces/action/MoveGoal "{goal: {pose_type: 1, pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, planner_id: '', pipeline_id: ''}"
+
+# MoveIt action - 笛卡尔坐标目标 (x, y, z, roll, pitch, yaw)
+ros2 action send_goal /move_goal er210_7axis_kinematics_interfaces/action/MoveGoal "{goal: {pose_type: 2, pose: [1.0, 0.0, 2.0, 0.0, 0.0, 0.0]}, planner_id: '', pipeline_id: ''}"
+
+# 测试脚本（自动运行上述两个测试）
+./test_move_goal.sh
+
+# ========== C++ 版本 (move_goal_cpp) ==========
+
+# MoveIt action - 关节坐标目标 (C++版)
+ros2 action send_goal /move_goal_cpp er210_7axis_kinematics_interfaces/action/MoveGoal "{goal: {pose_type: 1, pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, planner_id: '', pipeline_id: ''}"
+
+# MoveIt action - 笛卡尔坐标目标 (C++版)
+ros2 action send_goal /move_goal_cpp er210_7axis_kinematics_interfaces/action/MoveGoal "{goal: {pose_type: 2, pose: [1.0, 0.0, 2.0, 0.0, 0.0, 0.0]}, planner_id: '', pipeline_id: ''}"

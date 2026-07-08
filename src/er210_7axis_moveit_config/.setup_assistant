@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: er210_7axis_decription
+    relative_path: urdf/er210_7axis_decription.urdf
+  srdf:
+    relative_path: config/conveyor_with_robot.srdf
+  package_settings:
+    author_name: wangkuo
+    author_email: 358356073@qq.com
+    generated_timestamp: 1782974258

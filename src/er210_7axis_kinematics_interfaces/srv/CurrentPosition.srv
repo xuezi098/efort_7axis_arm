@@ -1,0 +1,14 @@
+# Get current joint positions and Cartesian pose
+# 获取当前关节位置和笛卡尔位姿
+---
+# 关节坐标 [seventh_axis, joint_1..6]
+float64[7] joint_positions
+
+# 笛卡尔坐标 [x, y, z] in conveyor_base frame
+float64[3] position
+
+# 姿态 [roll, pitch, yaw] in radians
+float64[3] rpy
+
+bool success
+string message

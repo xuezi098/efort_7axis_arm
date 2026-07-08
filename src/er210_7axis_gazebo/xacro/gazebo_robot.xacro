@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="conveyor_with_robot">
+
+    <!-- Import the original URDF -->
+    <xacro:include filename="$(find er210_7axis_decription)/urdf/er210_7axis_decription.urdf" />
+
+    <!-- Mid-360 LiDAR sensor on seventh axis side -->
+    <xacro:include filename="$(find er210_7axis_gazebo)/xacro/mid360_lidar.xacro" />
+    <xacro:mid360_lidar parent="slider"/>
+
+    <!-- ros2_control: GazeboSystem hardware interface for Gazebo simulation -->
+    <ros2_control name="GazeboSystem" type="system">
+        <hardware>
+            <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+        </hardware>
+        <joint name="seventh_axis_joint">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="joint_1">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="joint_2">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="joint_3">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="joint_4">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="joint_5">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="joint_6">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+    </ros2_control>
+
+    <!--
+      Joint stability:
+      - joint_1,4,5,6: damping + friction only (minimal gravity load on these axes)
+      - joint_2,3: explicit spring (springStiffness + springReference) for gravity
+        compensation WITHOUT implicitSpringDamper (avoids conflict with ros2_control).
+        springStiffness acts as holding force limit, springReference=0 is target position.
+        Gravity torque ≈ 870 N·m on joint_2, ≈ 400 N·m on joint_3.
+        springStiffness=5000 provides 5000 N·m max holding force (6x margin over gravity).
+    -->
+    <gazebo reference="joint_1">
+        <implicitSpringDamper>0</implicitSpringDamper>
+        <damping>120.0</damping>
+        <friction>200.0</friction>
+    </gazebo>
+    <gazebo reference="joint_2">
+        <implicitSpringDamper>0</implicitSpringDamper>
+        <springStiffness>6000.0</springStiffness>
+        <springReference>0.0</springReference>
+        <damping>100.0</damping>
+        <friction>150.0</friction>
+    </gazebo>
+    <gazebo reference="joint_3">
+        <implicitSpringDamper>0</implicitSpringDamper>
+        <springStiffness>6000.0</springStiffness>
+        <springReference>0.0</springReference>
+        <damping>80.0</damping>
+        <friction>120.0</friction>
+    </gazebo>
+    <gazebo reference="joint_4">
+        <implicitSpringDamper>0</implicitSpringDamper>
+        <damping>40.0</damping>
+        <friction>60.0</friction>
+    </gazebo>
+    <gazebo reference="joint_5">
+        <implicitSpringDamper>0</implicitSpringDamper>
+        <damping>30.0</damping>
+        <friction>40.0</friction>
+    </gazebo>
+    <gazebo reference="joint_6">
+        <implicitSpringDamper>0</implicitSpringDamper>
+        <damping>15.0</damping>
+        <friction>20.0</friction>
+    </gazebo>
+
+    <!-- ========== 第七轴导轨系统 ========== -->
+    <!--
+      conveyor_base: 10m rail anchored to ground.
+      Mass=10000 kg for stability. Stiff contact (kp=1e9) prevents sinking.
+      High friction (mu=10) prevents horizontal creep.
+    -->
+    <gazebo reference="conveyor_base">
+        <mu1>10.0</mu1>
+        <mu2>10.0</mu2>
+        <kp>1000000000.0</kp>
+        <kd>10000000.0</kd>
+    </gazebo>
+
+    <gazebo reference="seventh_axis_joint">
+        <implicitSpringDamper>0</implicitSpringDamper>
+        <damping>1000.0</damping>
+        <friction>1000.0</friction>
+    </gazebo>
+
+    <!-- Gazebo plugin to load ros2_control -->
+    <gazebo>
+        <plugin filename="/opt/ros/humble/lib/libgazebo_ros2_control.so" name="gazebo_ros2_control">
+            <parameters>$(find er210_7axis_gazebo)/config/gazebo_controllers.yaml</parameters>
+            <robot_param_node>robot_state_publisher</robot_param_node>
+        </plugin>
+    </gazebo>
+
+</robot>
